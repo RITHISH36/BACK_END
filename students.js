@@ -24,7 +24,7 @@ app.post('/insert',async(req,res)=>{
         await newstudent.save();
         res.status(200).send('student is inserted')
     }
-    catch{
+    catch(erorr){
         res.status(400).send('error is inserting')
     }
 })
@@ -34,7 +34,7 @@ app.get('/getallstudents',async(req,res)=>{
         const data=await student.find();
         res.status(200).send(data)
     }
-    catch{
+    catch(erorr){
         res.status(400).send("error in get")
     }
 })
@@ -43,13 +43,13 @@ app.get('/getstudentsbyid',async(req,res)=>{
     try{
         const {rollno}=req.body
         const data=await student.findOne({rollno});
-        if(data){
+        if(data){ 
         res.status(200).send(data)}
         else{
             res.status(404).send("data not found")
         }
     }
-    catch{
+    catch(erorr){
         res.status(400).send("error in get")
     }
 })
@@ -65,7 +65,7 @@ app.delete('/deletebyrollno',async(req,res)=>{
     else{
         res.status(200).send('students not deleted')
     }}
-    catch{
+    catch(error){
         res.status(400).send('erorr in the delete')
     }
 })
@@ -81,7 +81,7 @@ else{
     res.status(404).send('not found data')
 }
     }
-    catch{
+    catch(erorr){
         res.status(400).send('err in parama delete')
     }
 })
@@ -92,8 +92,28 @@ app.post('/querycheck',async(req,res)=>{
         await newstudent.save();
         res.status(200).send('data inserted')
     }
-    catch{
+    catch(error){
         res.status(400).send('error in data insert')
+    }
+})
+
+app.put('/updatechanges',async(req,res)=>{
+    const {name,age,dept,rollno}=req.body;
+    try{
+        const updatestudent=await student.findOneAndUpdate(
+            {rollno},
+            {name,dept,age},
+            {new:true}
+        )
+        if(updatestudent){
+            res.status(200).send("student update")
+        }
+        else{
+            res.status(404).send('student not updated')
+        }
+    }
+    catch(erorr){
+        res.status(500).send("error in updating student")
     }
 })
 
